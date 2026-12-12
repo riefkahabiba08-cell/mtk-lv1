@@ -1,12 +1,19 @@
 import React, { useEffect } from 'react';
+import { Check, Delete } from 'lucide-react';
 
 interface NumberKeypadProps {
+  mode: 'range' | 'two-digit';
   minNumber: number;
   maxNumber: number;
   disabledNumbers: number[];
   correctAnswer: number | null;
   locked: boolean;
   onSelect: (num: number) => void;
+  // Two-digit mode props (Level 8)
+  twoDigitValue?: string;
+  onDigitPress?: (digit: string) => void;
+  onBackspace?: () => void;
+  onSubmitTwoDigit?: () => void;
 }
 
 const KEY_PALETTE = [
@@ -18,34 +25,122 @@ const KEY_PALETTE = [
 ];
 
 export const NumberKeypad: React.FC<NumberKeypadProps> = ({
+  mode,
   minNumber,
   maxNumber,
   disabledNumbers,
   correctAnswer,
   locked,
   onSelect,
+  twoDigitValue = '',
+  onDigitPress,
+  onBackspace,
+  onSubmitTwoDigit,
 }) => {
-  const numbers = Array.from(
-    { length: maxNumber - minNumber + 1 },
-    (_, i) => minNumber + i
-  );
-
-  // Desktop keyboard support for 1-9 and 0 (=10) when range is 1..10
+  // Desktop keyboard support
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (locked) return;
-      if (minNumber === 1 && maxNumber === 10) {
+
+      if (mode === 'range' && minNumber === 1 && maxNumber === 10) {
         if (e.key >= '1' && e.key <= '9') {
           const val = Number(e.key);
           if (!disabledNumbers.includes(val)) onSelect(val);
         } else if (e.key === '0') {
           if (!disabledNumbers.includes(10)) onSelect(10);
         }
+        return;
+      }
+
+      if (mode === 'two-digit') {
+        if (e.key >= '0' && e.key <= '9') {
+          onDigitPress?.(e.key);
+        } else if (e.key === 'Backspace') {
+          onBackspace?.();
+        } else if (e.key === 'Enter' && twoDigitValue.length === 2) {
+          onSubmitTwoDigit?.();
+        }
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [locked, minNumber, maxNumber, disabledNumbers, onSelect]);
+  }, [
+    locked,
+    mode,
+    minNumber,
+    maxNumber,
+    disabledNumbers,
+    onSelect,
+    onDigitPress,
+    onBackspace,
+    onSubmitTwoDigit,
+    twoDigitValue,
+  ]);
+
+  if (mode === 'two-digit') {
+    const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+    const canSubmit = twoDigitValue.length === 2 && !locked;
+
+    return (
+      <div className="w-full space-y-3.5">
+        <div className="grid grid-cols-5 gap-2.5 sm:gap-3">
+          {digits.map((digit, idx) => {
+            const colorStyle = KEY_PALETTE[idx % KEY_PALETTE.length];
+            const disabled = locked || twoDigitValue.length >= 2;
+            return (
+              <button
+                key={digit}
+                type="button"
+                disabled={disabled}
+                onClick={() => onDigitPress?.(digit)}
+                className={`min-h-[60px] sm:min-h-[68px] rounded-2xl border-2 font-display font-bold text-2xl sm:text-3xl tabular-nums flex items-center justify-center transition-all duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-slate-900 select-none ${
+                  disabled
+                    ? `${colorStyle} opacity-55 cursor-not-allowed`
+                    : `${colorStyle} active:translate-y-1 active:shadow-none cursor-pointer`
+                }`}
+                aria-label={`Ketuk angka ${digit}`}
+              >
+                {digit}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            disabled={locked || twoDigitValue.length === 0}
+            onClick={onBackspace}
+            className="min-h-[56px] rounded-2xl border-2 border-slate-300 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-800 font-display font-bold text-base flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:cursor-not-allowed"
+          >
+            <Delete className="w-5 h-5" aria-hidden="true" />
+            <span>Hapus</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={!canSubmit}
+            onClick={onSubmitTwoDigit}
+            className="col-span-2 min-h-[56px] rounded-2xl border-2 border-emerald-700 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-200 disabled:border-slate-300 disabled:text-slate-400 text-white font-display font-bold text-lg shadow-[0_4px_0_0_#047857] disabled:shadow-none active:translate-y-1 active:shadow-none flex items-center justify-center gap-2 transition-all cursor-pointer disabled:cursor-not-allowed"
+          >
+            <Check className="w-5 h-5" aria-hidden="true" />
+            <span>Cek Jawaban</span>
+          </button>
+        </div>
+
+        <p className="text-xs text-slate-500 text-center">
+          Ketuk angka <strong className="text-sky-700">Puluhan</strong> dulu lalu{' '}
+          <strong className="text-emerald-700">Satuan</strong> (dari kiri ke kanan), lalu tekan Cek Jawaban.
+        </p>
+      </div>
+    );
+  }
+
+  const numbers = Array.from(
+    { length: maxNumber - minNumber + 1 },
+    (_, i) => minNumber + i
+  );
 
   return (
     <div className="w-full">

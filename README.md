@@ -4,13 +4,17 @@ Aplikasi web edukasi matematika interaktif untuk anak kelas 1 SD berbasis metode
 
 ## Fitur Utama
 
-- **4 Level Berurutan** (level berikutnya terbuka setelah menyelesaikan 10 jawaban benar):
+- **8 Level Berurutan · Total 80 Bintang** (level berikutnya terbuka setelah menyelesaikan 10 jawaban benar):
   1. **Level 1**: Tebak Cepat Gambar Benda (1–10)
   2. **Level 2**: Penjumlahan di Bawah 10
   3. **Level 3**: Tebak Cepat Pasangan 10
   4. **Level 4**: Konsep Belasan (10 dan sekian)
-- **Konkret ke Abstrak**: Peraga Kotak 10, gambar benda, titik warna, balok gabungan, dan ikat 10 + satuan.
-- **Ramah Anak**: Tombol angka besar, tombol **Bantuan Hitung**, serta efek suara lembut.
+  5. **Level 5**: Penjumlahan Belasan (Teknik Pasangan 10)
+  6. **Level 6**: Pengurangan Dasar (Di Bawah 10)
+  7. **Level 7**: Pengurangan Belasan (Teknik Pasangan 10)
+  8. **Level 8**: Penjumlahan 2 Digit dari Kiri ke Kanan (Tanpa Menyimpan)
+- **Konkret ke Abstrak**: Peraga Kotak 10, gambar benda/titik warna, pemecahan angka pasangan 10, ikat 10 stik, serta nilai tempat puluhan biru dan satuan hijau.
+- **Ramah Anak**: Tombol angka besar, fitur **Bantuan Hitung**, serta efek suara lembut.
 - **Penyimpanan Lokal**: Kemajuan belajar otomatis tersimpan di browser (`localStorage`), tanpa perlu login atau server database.
 
 ---
@@ -24,7 +28,7 @@ Aplikasi web edukasi matematika interaktif untuk anak kelas 1 SD berbasis metode
 ```bash
 git init
 git add .
-git commit -m "Aplikasi Matematika GASING Kelas 1"
+git commit -m "Aplikasi Matematika GASING Kelas 1 (8 Level)"
 git branch -M main
 git remote add origin https://github.com/USERNAME_ANDA/matematika-gasing-kelas-1.git
 git push -u origin main

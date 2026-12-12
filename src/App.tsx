@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Lock } from 'lucide-react';
 import { GameStage } from './components/GameStage';
 import { LevelMap } from './components/LevelMap';
 import { TopBar } from './components/TopBar';
 import {
   INITIAL_PROGRESS,
+  LEVEL_CONFIGS,
+  LEVEL_IDS,
   LevelId,
   ProgressMap,
   REQUIRED_CORRECT_PER_LEVEL,
@@ -17,12 +20,17 @@ function loadProgress(): ProgressMap {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return INITIAL_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<ProgressMap>;
-    return {
-      1: parsed[1] ?? { ...INITIAL_PROGRESS[1] },
-      2: parsed[2] ?? { ...INITIAL_PROGRESS[2] },
-      3: parsed[3] ?? { ...INITIAL_PROGRESS[3] },
-      4: parsed[4] ?? { ...INITIAL_PROGRESS[4] },
-    };
+    const merged = { ...INITIAL_PROGRESS };
+    for (const id of LEVEL_IDS) {
+      if (parsed[id]) {
+        merged[id] = {
+          correctCount: parsed[id]?.correctCount ?? 0,
+          attemptsCount: parsed[id]?.attemptsCount ?? 0,
+          completed: Boolean(parsed[id]?.completed),
+        };
+      }
+    }
+    return merged;
   } catch {
     return INITIAL_PROGRESS;
   }
@@ -38,10 +46,12 @@ function loadSoundPref(): boolean {
 }
 
 function computeUnlockedMaxLevel(progress: ProgressMap): LevelId {
-  if (!progress[1].completed) return 1;
-  if (!progress[2].completed) return 2;
-  if (!progress[3].completed) return 3;
-  return 4;
+  for (const id of LEVEL_IDS) {
+    if (!progress[id].completed) {
+      return id;
+    }
+  }
+  return 8;
 }
 
 export default function App() {
@@ -119,6 +129,45 @@ export default function App() {
         onNavigate={handleNavigate}
         onToggleSound={() => setSoundEnabled((s) => !s)}
       />
+
+      {/* Responsive Mobile/Tablet Level Strip (non-sticky) */}
+      <div className="lg:hidden bg-white border-b border-slate-200 px-4 py-2.5 overflow-x-auto">
+        <div className="flex items-center gap-2 min-w-max">
+          <button
+            type="button"
+            onClick={() => handleNavigate('map')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+              activeView === 'map'
+                ? 'bg-sky-600 text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            Peta Level
+          </button>
+          {LEVEL_CONFIGS.map((lvl) => {
+            const isUnlocked = lvl.id <= unlockedMaxLevel;
+            const isActive = activeView === lvl.id;
+            return (
+              <button
+                key={lvl.id}
+                type="button"
+                disabled={!isUnlocked}
+                onClick={() => handleNavigate(lvl.id)}
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  isActive
+                    ? 'bg-sky-600 text-white cursor-pointer'
+                    : isUnlocked
+                      ? 'bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer'
+                      : 'bg-slate-50 text-slate-400 cursor-not-allowed'
+                }`}
+              >
+                {!isUnlocked && <Lock className="w-3 h-3" aria-hidden="true" />}
+                <span>Lv {lvl.id}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {activeView === 'map' ? (
         <LevelMap

@@ -53,19 +53,103 @@ function LevelMiniPreview({ levelId }: { levelId: LevelId }) {
       </div>
     );
   }
-  return (
-    <div className="flex items-center gap-2" aria-hidden="true">
-      <div className="grid grid-cols-5 gap-0.5 p-1 bg-amber-100 rounded border border-amber-300">
-        {Array.from({ length: 10 }, (_, i) => (
-          <span key={i} className="w-2 h-2 rounded-[2px] bg-amber-500" />
+  if (levelId === 4) {
+    return (
+      <div className="flex items-center gap-2" aria-hidden="true">
+        <div className="grid grid-cols-5 gap-0.5 p-1 bg-amber-100 rounded border border-amber-300">
+          {Array.from({ length: 10 }, (_, i) => (
+            <span key={i} className="w-2 h-2 rounded-[2px] bg-amber-500" />
+          ))}
+        </div>
+        <span className="text-xs font-bold text-slate-500">+</span>
+        <div className="flex gap-0.5">
+          <span className="w-2.5 h-2.5 rounded-[2px] bg-rose-500" />
+          <span className="w-2.5 h-2.5 rounded-[2px] bg-rose-500" />
+          <span className="w-2.5 h-2.5 rounded-[2px] bg-rose-500" />
+        </div>
+      </div>
+    );
+  }
+  if (levelId === 5) {
+    return (
+      <div className="flex items-center gap-2" aria-hidden="true">
+        <div className="grid grid-cols-5 gap-0.5 p-1 bg-white rounded border border-rose-200">
+          {Array.from({ length: 10 }, (_, i) => (
+            <span
+              key={i}
+              className={`w-2 h-2 rounded-[2px] ${
+                i < 8 ? 'bg-rose-500' : 'bg-sky-400'
+              }`}
+            />
+          ))}
+        </div>
+        <div className="grid grid-cols-5 gap-0.5 p-1 bg-white rounded border border-sky-200">
+          {Array.from({ length: 10 }, (_, i) => (
+            <span
+              key={i}
+              className={`w-2 h-2 rounded-[2px] ${
+                i < 3 ? 'bg-sky-500' : 'bg-slate-200'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (levelId === 6) {
+    return (
+      <div className="flex items-center gap-1.5" aria-hidden="true">
+        {[1, 2, 3].map((n) => (
+          <span key={n} className="w-4 h-4 rounded-full bg-teal-500 border border-teal-700" />
+        ))}
+        {[1, 2].map((n) => (
+          <span
+            key={n}
+            className="w-4 h-4 rounded-full bg-slate-200 border border-rose-400 relative flex items-center justify-center text-[10px] font-bold text-rose-600"
+          >
+            ×
+          </span>
         ))}
       </div>
-      <span className="text-xs font-bold text-slate-500">+</span>
-      <div className="flex gap-0.5">
-        <span className="w-2.5 h-2.5 rounded-[2px] bg-rose-500" />
-        <span className="w-2.5 h-2.5 rounded-[2px] bg-rose-500" />
-        <span className="w-2.5 h-2.5 rounded-[2px] bg-rose-500" />
+    );
+  }
+  if (levelId === 7) {
+    return (
+      <div className="flex items-center gap-2" aria-hidden="true">
+        <div className="flex gap-0.5 p-1 bg-amber-100 rounded border border-amber-300">
+          {Array.from({ length: 5 }, (_, i) => (
+            <span
+              key={i}
+              className={`w-1.5 h-4 rounded-[1px] ${i < 3 ? 'bg-slate-300' : 'bg-emerald-500'}`}
+            />
+          ))}
+        </div>
+        <span className="text-xs font-bold text-slate-500">+</span>
+        <div className="flex gap-0.5">
+          <span className="w-1.5 h-4 rounded-[1px] bg-orange-500" />
+          <span className="w-1.5 h-4 rounded-[1px] bg-orange-500" />
+          <span className="w-1.5 h-4 rounded-[1px] bg-orange-500" />
+        </div>
       </div>
+    );
+  }
+  // Level 8
+  return (
+    <div className="flex items-center gap-2 font-display font-bold text-sm tabular-nums" aria-hidden="true">
+      <span>
+        <span className="text-sky-600">2</span>
+        <span className="text-emerald-600">4</span>
+      </span>
+      <span className="text-slate-400">+</span>
+      <span>
+        <span className="text-sky-600">3</span>
+        <span className="text-emerald-600">2</span>
+      </span>
+      <span className="text-slate-400">=</span>
+      <span>
+        <span className="text-sky-600">5</span>
+        <span className="text-emerald-600">6</span>
+      </span>
     </div>
   );
 }
@@ -84,7 +168,7 @@ export const LevelMap: React.FC<LevelMapProps> = ({
     (sum, l) => sum + Math.min(progress[l.id].correctCount, REQUIRED_CORRECT_PER_LEVEL),
     0
   );
-  const maxStars = LEVEL_CONFIGS.length * REQUIRED_CORRECT_PER_LEVEL;
+  const maxStars = LEVEL_CONFIGS.length * REQUIRED_CORRECT_PER_LEVEL; // 80 Bintang
   const nextActiveLevel: LevelId =
     LEVEL_CONFIGS.find((l) => l.id <= unlockedMaxLevel && !progress[l.id].completed)?.id ??
     unlockedMaxLevel;
@@ -110,8 +194,8 @@ export const LevelMap: React.FC<LevelMapProps> = ({
             </h1>
 
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-              Mulai dari gambar benda, balok warna, dan Kotak 10 sebelum mengenal angka. Selesaikan{' '}
-              <strong className="text-slate-900 font-semibold">10 jawaban benar</strong> di tiap level untuk membuka level berikutnya!
+              Mulai dari gambar benda, Kotak 10, teknik pengurangan, hingga penjumlahan dua digit. Selesaikan{' '}
+              <strong className="text-slate-900 font-semibold">10 jawaban benar</strong> di tiap level untuk membuka 8 level berurutan!
             </p>
           </div>
 
@@ -123,8 +207,8 @@ export const LevelMap: React.FC<LevelMapProps> = ({
             >
               <Play className="w-5 h-5 fill-current" aria-hidden="true" />
               <span>
-                {completedLevels === 4
-                  ? 'Main Lagi dari Level 4'
+                {completedLevels === LEVEL_CONFIGS.length
+                  ? 'Main Lagi dari Level 8'
                   : progress[nextActiveLevel].correctCount > 0
                     ? `Lanjutkan Level ${nextActiveLevel}`
                     : `Mulai Level ${nextActiveLevel}`}
@@ -133,7 +217,7 @@ export const LevelMap: React.FC<LevelMapProps> = ({
             </button>
 
             <div className="text-sm font-semibold text-slate-600 tabular-nums">
-              {completedLevels} dari 4 Level Selesai
+              {completedLevels} dari {LEVEL_CONFIGS.length} Level Selesai
             </div>
           </div>
         </div>
@@ -171,15 +255,15 @@ export const LevelMap: React.FC<LevelMapProps> = ({
         </div>
       </section>
 
-      {/* 4 Sequential Level Cards */}
+      {/* 8 Sequential Level Cards */}
       <section aria-labelledby="peta-level-heading" className="space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div>
             <h2 id="peta-level-heading" className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
-              Peta 4 Level Berurutan
+              Peta 8 Level Berurutan
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-1">
-              Selesaikan 10 soal dengan benar di setiap level untuk membuka petualangan berikutnya.
+              Kumpulkan hingga 80 bintang dengan menyelesaikan 10 soal benar di setiap level.
             </p>
           </div>
         </div>
@@ -221,13 +305,16 @@ export const LevelMap: React.FC<LevelMapProps> = ({
                     {lvl.subtitle}
                   </p>
 
-                  <div className={`rounded-2xl p-3 border ${isUnlocked ? `${lvl.bgTintClass} ${lvl.borderAccentClass}` : 'bg-white/60 border-slate-200'}`}>
+                  <div
+                    className={`rounded-2xl p-3 border min-h-[52px] flex items-center ${
+                      isUnlocked ? `${lvl.bgTintClass} ${lvl.borderAccentClass}` : 'bg-white/60 border-slate-200'
+                    }`}
+                  >
                     <LevelMiniPreview levelId={lvl.id} />
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  {/* Progress bar */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
                       <span className="inline-flex items-center gap-1">

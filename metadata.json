@@ -1,6 +1,6 @@
 {
   "name": "Matematika GASING Kelas 1",
-  "description": "Aplikasi edukasi matematika interaktif kelas 1 SD dengan metode GASING Yohanes Surya: tebak cepat gambar benda, penjumlahan di bawah 10, pasangan 10, dan konsep belasan.",
+  "description": "Aplikasi edukasi matematika interaktif kelas 1 SD dengan metode GASING Yohanes Surya: 8 level berurutan dari gambar benda, penjumlahan, pasangan 10, pengurangan, hingga penjumlahan 2 digit.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
