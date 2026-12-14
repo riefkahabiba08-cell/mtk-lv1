@@ -192,7 +192,7 @@ export const GameStage: React.FC<GameStageProps> = ({
 
           <div>
             <div className="text-xs font-bold text-slate-500">
-              {config.shortTitle} · {config.gasingConcept}
+              SDN NGULING III · {config.shortTitle} · {config.gasingConcept}
             </div>
             <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
               {config.title}
@@ -585,7 +585,7 @@ export const GameStage: React.FC<GameStageProps> = ({
               </h2>
               <p className="text-sm sm:text-base text-slate-600">
                 {levelId === 12
-                  ? 'Kamu telah menamatkan seluruh materi Matematika GASING Kelas 1 SD: konsep konkret, pasangan 10, belasan, penjumlahan & pengurangan 2 digit, hingga soal cerita!'
+                  ? 'Kamu telah menamatkan seluruh materi Matematika GASING Kelas 1 SDN NGULING III: konsep konkret, pasangan 10, belasan, penjumlahan & pengurangan 2 digit, hingga soal cerita!'
                   : `Level ${levelId + 1} sekarang sudah terbuka dan siap kamu mainkan!`}
               </p>
             </div>

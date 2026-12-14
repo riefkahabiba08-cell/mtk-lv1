@@ -225,6 +225,8 @@ export const LevelMap: React.FC<LevelMapProps> = ({
         <div className="lg:col-span-7 flex flex-col justify-between gap-6">
           <div className="space-y-4">
             <div className="text-sm font-semibold text-sky-700 flex flex-wrap items-center gap-2">
+              <span className="text-slate-900 font-bold">SDN NGULING III</span>
+              <span aria-hidden="true">·</span>
               <span>Kelas 1 SD</span>
               <span aria-hidden="true">·</span>
               <span>Metode GASING Yohanes Surya</span>
@@ -236,7 +238,7 @@ export const LevelMap: React.FC<LevelMapProps> = ({
 
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 leading-tight text-balance">
               {allCompleted
-                ? 'Selamat! Kamu Tuntas Matematika GASING Kelas 1 SD'
+                ? 'Selamat! Kamu Tuntas Matematika GASING Kelas 1 SDN NGULING III'
                 : 'Belajar Berhitung Jadi Gampang, Asyik, dan Menyenangkan'}
             </h1>
 
@@ -416,7 +418,7 @@ export const LevelMap: React.FC<LevelMapProps> = ({
 
       {/* Quiet Footer Action */}
       <footer className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-        <span>Matematika GASING Kelas 1 SD · 12 Level · Belajar Konkret Sebelum Abstrak</span>
+        <span>SDN NGULING III · Matematika GASING Kelas 1 SD · 12 Level · Belajar Konkret Sebelum Abstrak</span>
         <div>
           {!confirmReset ? (
             <button

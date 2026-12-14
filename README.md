@@ -1,6 +1,6 @@
-# Matematika GASING Kelas 1 SD
+# Matematika GASING Kelas 1 SD — SDN NGULING III
 
-Aplikasi web edukasi matematika interaktif untuk anak kelas 1 SD berbasis metode **GASING** (Gampang, Asyik, dan Menyenangkan) karya Prof. Yohanes Surya.
+Aplikasi web edukasi matematika interaktif untuk siswa kelas 1 **SDN NGULING III** berbasis metode **GASING** (Gampang, Asyik, dan Menyenangkan) karya Prof. Yohanes Surya.
 
 ## Fitur Utama
 

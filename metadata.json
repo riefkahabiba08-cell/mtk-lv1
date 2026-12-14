@@ -1,6 +1,6 @@
 {
   "name": "Matematika GASING Kelas 1",
-  "description": "Aplikasi edukasi matematika interaktif kelas 1 SD dengan metode GASING Yohanes Surya: 12 level berurutan dari gambar benda, pasangan 10, penjumlahan & pengurangan 2 digit, hingga soal cerita.",
+  "description": "Aplikasi edukasi matematika interaktif kelas 1 SD untuk SDN NGULING III dengan metode GASING Yohanes Surya: 12 level berurutan dari gambar benda, pasangan 10, penjumlahan & pengurangan 2 digit, hingga soal cerita.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
