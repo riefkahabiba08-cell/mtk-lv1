@@ -67,6 +67,14 @@ function ItemSvg({ theme, className = 'w-10 h-10 sm:w-12 sm:h-12' }: { theme: Ob
           </g>
         </svg>
       );
+    case 'coin':
+      return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <circle cx="32" cy="32" r="23" fill="#FBBF24" stroke="#B45309" strokeWidth="3" />
+          <circle cx="32" cy="32" r="16" fill="#FDE68A" stroke="#D97706" strokeWidth="2" />
+          <path d="M32 21 L35.2 28 L42.5 29 L37 34 L38.5 41.5 L32 37.8 L25.5 41.5 L27 34 L21.5 29 L28.8 28 Z" fill="#D97706" />
+        </svg>
+      );
     case 'block':
     default:
       return (
@@ -112,21 +120,35 @@ function ColorDot({
 function TenBundleGraphic({
   color = 'sky',
   compact = false,
+  crossedOut = false,
+  highlighted = false,
 }: {
-  color?: 'sky' | 'amber';
+  color?: 'sky' | 'amber' | 'indigo';
   compact?: boolean;
+  crossedOut?: boolean;
+  highlighted?: boolean;
 }) {
-  const bg =
-    color === 'sky'
+  const bg = crossedOut
+    ? 'bg-slate-100 border-slate-300 text-slate-400 opacity-45'
+    : color === 'sky'
       ? 'bg-sky-100 border-sky-400 text-sky-900'
-      : 'bg-amber-100 border-amber-400 text-amber-950';
-  const blockBg =
-    color === 'sky'
+      : color === 'indigo'
+        ? 'bg-indigo-100 border-indigo-400 text-indigo-900'
+        : 'bg-amber-100 border-amber-400 text-amber-950';
+  const blockBg = crossedOut
+    ? 'bg-slate-300 border-slate-400'
+    : color === 'sky'
       ? 'bg-sky-500 border-sky-700'
-      : 'bg-amber-400 border-amber-600';
+      : color === 'indigo'
+        ? 'bg-indigo-500 border-indigo-700'
+        : 'bg-amber-400 border-amber-600';
 
   return (
-    <div className={`rounded-xl border-2 p-1.5 flex flex-col items-center gap-1 ${bg}`}>
+    <div
+      className={`relative rounded-xl border-2 p-1.5 flex flex-col items-center gap-1 transition-all ${bg} ${
+        highlighted ? 'ring-2 ring-amber-400' : ''
+      }`}
+    >
       <div className="grid grid-cols-5 gap-0.5">
         {Array.from({ length: 10 }, (_, idx) => (
           <span
@@ -136,6 +158,12 @@ function TenBundleGraphic({
         ))}
       </div>
       <span className="font-display font-bold text-[11px] leading-none tabular-nums">10</span>
+      {crossedOut && (
+        <svg viewBox="0 0 40 40" className="absolute inset-0 w-full h-full p-1 pointer-events-none" aria-hidden="true">
+          <line x1="6" y1="6" x2="34" y2="34" stroke="#DC2626" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="34" y1="6" x2="6" y2="34" stroke="#DC2626" strokeWidth="3.5" strokeLinecap="round" />
+        </svg>
+      )}
     </div>
   );
 }
@@ -409,7 +437,7 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
     );
   }
 
-  // LEVEL 5: Penjumlahan Belasan (Teknik Pasangan 10) -> dua Kotak 10 (Merah + Biru)
+  // LEVEL 5: Penjumlahan Belasan (Teknik Pasangan 10)
   if (question.levelId === 5) {
     const a = question.firstValue;
     const b = question.secondValue ?? 5;
@@ -420,7 +448,6 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
     return (
       <div className="flex flex-col items-center justify-center gap-5 w-full">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-          {/* Kotak 10 Pertama: a balok merah (+ need balok biru pindah saat bantuan/selesai) */}
           <div className="bg-rose-50/70 border-2 border-rose-200 rounded-3xl p-4 flex flex-col gap-3">
             <div className="flex items-center justify-between text-xs font-bold text-rose-900 px-1">
               <span>Kotak Pertama</span>
@@ -459,7 +486,6 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
             </div>
           </div>
 
-          {/* Kotak 10 Kedua: b balok biru (saat splitActive, need balok pindah ke Kotak 1, tersisa leftover) */}
           <div className="bg-sky-50/70 border-2 border-sky-200 rounded-3xl p-4 flex flex-col gap-3">
             <div className="flex items-center justify-between text-xs font-bold text-sky-900 px-1">
               <span>Kotak Kedua</span>
@@ -502,7 +528,6 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
           </div>
         </div>
 
-        {/* Visual Pemecahan Angka (Teknik Pasangan 10) */}
         <div
           className={`w-full rounded-2xl border px-4 py-3 text-center transition-colors ${
             splitActive
@@ -532,7 +557,7 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
     );
   }
 
-  // LEVEL 6: Pengurangan Dasar (Di Bawah 10) -> Apel/benda memudar & dicoret
+  // LEVEL 6: Pengurangan Dasar (Di Bawah 10)
   if (question.levelId === 6) {
     const total = question.firstValue;
     const removed = question.secondValue ?? 1;
@@ -585,7 +610,6 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
                     </button>
                   )}
 
-                  {/* Crossed-out overlay for subtracted items */}
                   {isCrossedOut && (
                     <svg
                       viewBox="0 0 48 48"
@@ -597,7 +621,6 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
                     </svg>
                   )}
 
-                  {/* Highlight count badge on intact remaining items */}
                   {isIntact && (showNumbers || isSolved) && (
                     <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center tabular-nums shadow-xs">
                       {idx + 1}
@@ -616,9 +639,9 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
     );
   }
 
-  // LEVEL 7: Pengurangan Belasan (Teknik Pasangan 10) -> 1 ikat 10 stik + satuan stik
+  // LEVEL 7: Pengurangan Belasan (Teknik Pasangan 10)
   if (question.levelId === 7) {
-    const total = question.firstValue; // 11..17
+    const total = question.firstValue;
     const sub = question.secondValue ?? 8;
     const ones = total - 10;
     const fromTen = 10 - sub;
@@ -627,7 +650,6 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
     return (
       <div className="flex flex-col items-center justify-center gap-5 w-full">
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full">
-          {/* 1 Ikat 10 Stik (di sebelah kiri) */}
           <div className="bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 flex flex-col items-center gap-3">
             <div className="flex items-center justify-between w-full gap-3 px-1">
               <span className="text-xs font-bold text-amber-900">1 Ikat 10 Stik</span>
@@ -668,7 +690,6 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
 
           <div className="text-xl font-display font-bold text-slate-600">dan</div>
 
-          {/* Stik Satuan (di sebelah kanan) */}
           <div className="bg-orange-50 border-2 border-orange-200 rounded-3xl p-4 flex flex-col items-center gap-3 min-w-[170px]">
             <div className="flex items-center justify-between w-full gap-3 px-1">
               <span className="text-xs font-bold text-orange-900">Stik Satuan</span>
@@ -694,7 +715,6 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
           </div>
         </div>
 
-        {/* Visual Pasangan 10 Step */}
         <div
           className={`w-full rounded-2xl border px-4 py-3 text-center transition-colors ${
             showBreakdown
@@ -724,125 +744,613 @@ export const ConcreteVisuals: React.FC<ConcreteVisualsProps> = ({
   }
 
   // LEVEL 8: Penjumlahan 2 Digit dari Kiri ke Kanan (Tanpa Menyimpan)
-  const numA = question.firstValue;
-  const numB = question.secondValue ?? 11;
-  const tensA = Math.floor(numA / 10);
-  const onesA = numA % 10;
-  const tensB = Math.floor(numB / 10);
-  const onesB = numB % 10;
-  const sumTens = (tensA + tensB) * 10;
-  const sumOnes = onesA + onesB;
-  const showSteps = showNumbers || isSolved;
+  if (question.levelId === 8) {
+    const numA = question.firstValue;
+    const numB = question.secondValue ?? 11;
+    const tensA = Math.floor(numA / 10);
+    const onesA = numA % 10;
+    const tensB = Math.floor(numB / 10);
+    const onesB = numB % 10;
+    const sumTens = (tensA + tensB) * 10;
+    const sumOnes = onesA + onesB;
+    const showSteps = showNumbers || isSolved;
 
-  return (
-    <div className="flex flex-col items-center justify-center gap-5 w-full">
-      {/* Place Value Legend */}
-      <div className="flex items-center justify-center gap-5 text-xs font-bold">
-        <span className="inline-flex items-center gap-1.5 text-sky-700">
-          <span className="w-3 h-3 rounded-xs bg-sky-500 inline-block" />
-          <span>Puluhan (Biru)</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5 text-emerald-700">
-          <span className="w-3 h-3 rounded-xs bg-emerald-500 inline-block" />
-          <span>Satuan (Hijau)</span>
-        </span>
-      </div>
+    return (
+      <div className="flex flex-col items-center justify-center gap-5 w-full">
+        <div className="flex items-center justify-center gap-5 text-xs font-bold">
+          <span className="inline-flex items-center gap-1.5 text-sky-700">
+            <span className="w-3 h-3 rounded-xs bg-sky-500 inline-block" />
+            <span>Puluhan (Biru)</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-emerald-700">
+            <span className="w-3 h-3 rounded-xs bg-emerald-500 inline-block" />
+            <span>Satuan (Hijau)</span>
+          </span>
+        </div>
 
-      {/* Concrete Puluhan + Satuan Representation */}
-      <div className="w-full space-y-3">
-        {/* Bilangan A */}
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-4">
-          <div className="font-display text-3xl sm:text-4xl font-bold tabular-nums tracking-tight shrink-0">
-            <span className="text-sky-600">{tensA}</span>
-            <span className="text-emerald-600">{onesA}</span>
+        <div className="w-full space-y-3">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div className="font-display text-3xl sm:text-4xl font-bold tabular-nums tracking-tight shrink-0">
+              <span className="text-sky-600">{tensA}</span>
+              <span className="text-emerald-600">{onesA}</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 flex-1 justify-end">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {Array.from({ length: tensA }, (_, i) => (
+                  <TenBundleGraphic key={`ta-${i}`} color="sky" compact />
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-1 p-1.5 bg-emerald-50 border border-emerald-200 rounded-xl">
+                {Array.from({ length: onesA }, (_, i) => (
+                  <span
+                    key={`oa-${i}`}
+                    className="w-4 h-4 rounded-xs bg-emerald-500 border border-emerald-700"
+                  />
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 flex-1 justify-end">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {Array.from({ length: tensA }, (_, i) => (
-                <TenBundleGraphic key={`ta-${i}`} color="sky" compact />
-              ))}
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div className="font-display text-3xl sm:text-4xl font-bold tabular-nums tracking-tight shrink-0 flex items-center gap-2">
+              <span className="text-slate-400 text-2xl">+</span>
+              <span>
+                <span className="text-sky-600">{tensB}</span>
+                <span className="text-emerald-600">{onesB}</span>
+              </span>
             </div>
-            <div className="flex flex-wrap items-center gap-1 p-1.5 bg-emerald-50 border border-emerald-200 rounded-xl">
-              {Array.from({ length: onesA }, (_, i) => (
-                <span
-                  key={`oa-${i}`}
-                  className="w-4 h-4 rounded-xs bg-emerald-500 border border-emerald-700"
-                />
-              ))}
+
+            <div className="flex flex-wrap items-center gap-2.5 flex-1 justify-end">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {Array.from({ length: tensB }, (_, i) => (
+                  <TenBundleGraphic key={`tb-${i}`} color="sky" compact />
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-1 p-1.5 bg-emerald-50 border border-emerald-200 rounded-xl">
+                {Array.from({ length: onesB }, (_, i) => (
+                  <span
+                    key={`ob-${i}`}
+                    className="w-4 h-4 rounded-xs bg-emerald-500 border border-emerald-700"
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Bilangan B */}
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-4">
-          <div className="font-display text-3xl sm:text-4xl font-bold tabular-nums tracking-tight shrink-0 flex items-center gap-2">
-            <span className="text-slate-400 text-2xl">+</span>
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              showSteps ? 'bg-sky-50 border-sky-300 text-sky-950' : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wide text-sky-700">1. Puluhan</div>
+            <div className="font-display font-bold text-lg tabular-nums mt-0.5">
+              {tensA * 10} + {tensB * 10} = {showSteps ? sumTens : '?'}
+            </div>
+          </div>
+
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              showSteps ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">2. Satuan</div>
+            <div className="font-display font-bold text-lg tabular-nums mt-0.5">
+              {onesA} + {onesB} = {showSteps ? sumOnes : '?'}
+            </div>
+          </div>
+
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              isSolved
+                ? 'bg-blue-600 border-blue-700 text-white'
+                : showSteps
+                  ? 'bg-blue-50 border-blue-300 text-blue-950'
+                  : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className={`text-[11px] font-bold uppercase tracking-wide ${isSolved ? 'text-blue-100' : 'text-blue-700'}`}>
+              3. Gabungkan
+            </div>
+            <div className="font-display font-bold text-lg tabular-nums mt-0.5">
+              {showSteps ? `${sumTens} + ${sumOnes} = ${isSolved ? question.answer : '?'}` : 'Puluhan + Satuan'}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // LEVEL 9: Pengurangan 2 Digit dari Kiri ke Kanan (Tanpa Meminjam)
+  if (question.levelId === 9) {
+    const numA = question.firstValue;
+    const numB = question.secondValue ?? 24;
+    const tensA = Math.floor(numA / 10);
+    const onesA = numA % 10;
+    const tensB = Math.floor(numB / 10);
+    const onesB = numB % 10;
+    const remTens = (tensA - tensB) * 10;
+    const remOnes = onesA - onesB;
+    const showSteps = showNumbers || isSolved;
+
+    return (
+      <div className="flex flex-col items-center justify-center gap-5 w-full">
+        <div className="flex items-center justify-center gap-5 text-xs font-bold">
+          <span className="inline-flex items-center gap-1.5 text-sky-700">
+            <span className="w-3 h-3 rounded-xs bg-sky-500 inline-block" />
+            <span>Puluhan (Biru)</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-emerald-700">
+            <span className="w-3 h-3 rounded-xs bg-emerald-500 inline-block" />
+            <span>Satuan (Hijau)</span>
+          </span>
+        </div>
+
+        {/* Bilangan Awal dengan ikatan puluhan dan satuan yang dicoret sebanyak numB */}
+        <div className="w-full bg-cyan-50/60 border-2 border-cyan-200 rounded-3xl p-4 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-cyan-950 px-1">
             <span>
-              <span className="text-sky-600">{tensB}</span>
-              <span className="text-emerald-600">{onesB}</span>
+              Mula-mula{' '}
+              <span className="font-display text-base">
+                <span className="text-sky-700">{tensA}</span>
+                <span className="text-emerald-700">{onesA}</span>
+              </span>
+            </span>
+            <span>
+              Dikurangi{' '}
+              <span className="font-display text-base">
+                <span className="text-sky-700">{tensB}</span>
+                <span className="text-emerald-700">{onesB}</span>
+              </span>
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 flex-1 justify-end">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            {/* Puluhan */}
+            <div className="flex flex-col items-center gap-2 bg-white border border-sky-200 rounded-2xl p-3 flex-1 w-full">
+              <span className="text-xs font-bold text-sky-800">
+                Puluhan: {tensA * 10} − {tensB * 10}
+              </span>
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
+                {Array.from({ length: tensA }, (_, idx) => {
+                  const isRemoved = idx >= tensA - tensB;
+                  return (
+                    <TenBundleGraphic
+                      key={`sub-t-${idx}`}
+                      color="sky"
+                      compact
+                      crossedOut={isRemoved}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Satuan */}
+            <div className="flex flex-col items-center gap-2 bg-white border border-emerald-200 rounded-2xl p-3 sm:min-w-[190px] w-full sm:w-auto">
+              <span className="text-xs font-bold text-emerald-800">
+                Satuan: {onesA} − {onesB}
+              </span>
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
+                {Array.from({ length: onesA }, (_, idx) => {
+                  const isRemoved = idx >= onesA - onesB;
+                  return (
+                    <div
+                      key={`sub-o-${idx}`}
+                      className={`relative w-7 h-7 rounded-lg border-2 flex items-center justify-center font-display font-bold text-xs ${
+                        isRemoved
+                          ? 'bg-slate-100 border-slate-300 text-rose-600 opacity-45'
+                          : 'bg-emerald-500 border-emerald-700 text-white'
+                      }`}
+                    >
+                      {isRemoved ? '✕' : showSteps ? idx + 1 : ''}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              showSteps ? 'bg-sky-50 border-sky-300 text-sky-950' : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wide text-sky-700">1. Kurangi Puluhan</div>
+            <div className="font-display font-bold text-lg tabular-nums mt-0.5">
+              {tensA * 10} − {tensB * 10} = {showSteps ? remTens : '?'}
+            </div>
+          </div>
+
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              showSteps ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">2. Kurangi Satuan</div>
+            <div className="font-display font-bold text-lg tabular-nums mt-0.5">
+              {onesA} − {onesB} = {showSteps ? remOnes : '?'}
+            </div>
+          </div>
+
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              isSolved
+                ? 'bg-cyan-600 border-cyan-700 text-white'
+                : showSteps
+                  ? 'bg-cyan-50 border-cyan-300 text-cyan-950'
+                  : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className={`text-[11px] font-bold uppercase tracking-wide ${isSolved ? 'text-cyan-100' : 'text-cyan-700'}`}>
+              3. Gabungkan
+            </div>
+            <div className="font-display font-bold text-lg tabular-nums mt-0.5">
+              {showSteps ? `${remTens} + ${remOnes} = ${isSolved ? question.answer : '?'}` : 'Puluhan + Satuan'}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // LEVEL 10: Penjumlahan dengan Menyimpan (Teknik GASING / Pasangan 10)
+  if (question.levelId === 10) {
+    const numA = question.firstValue;
+    const numB = question.secondValue ?? 15;
+    const tensA = Math.floor(numA / 10);
+    const onesA = numA % 10;
+    const tensB = Math.floor(numB / 10);
+    const onesB = numB % 10;
+    const need = 10 - onesA;
+    const leftover = onesB - need;
+    const showSteps = showNumbers || isSolved;
+
+    return (
+      <div className="flex flex-col items-center justify-center gap-4 w-full">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {/* Kelompok Puluhan */}
+          <div className="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-3.5 flex flex-col gap-2.5">
+            <div className="flex items-center justify-between text-xs font-bold text-sky-900">
+              <span>Puluhan Awal</span>
+              <span className="tabular-nums">
+                {tensA * 10} + {tensB * 10} = {(tensA + tensB) * 10}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {Array.from({ length: tensA + tensB }, (_, i) => (
+                <TenBundleGraphic key={`c-t-${i}`} color="sky" compact />
+              ))}
+              {showSteps && (
+                <TenBundleGraphic color="indigo" compact highlighted />
+              )}
+            </div>
+            {showSteps && (
+              <span className="text-[11px] font-bold text-indigo-700">
+                + 1 Puluhan Baru (10) dari satuan!
+              </span>
+            )}
+          </div>
+
+          {/* Kotak 10 Pelengkap Puluhan Baru */}
+          <div className="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-3.5 flex flex-col gap-2.5">
+            <div className="flex items-center justify-between text-xs font-bold text-indigo-900">
+              <span>Satuan: {onesA} + {onesB}</span>
+              <span className="tabular-nums">
+                {showSteps ? `${onesA} + ${need} = 10, sisa ${leftover}` : `${onesA} butuh ${need} jadi 10`}
+              </span>
+            </div>
+            <div className="grid grid-cols-5 gap-1.5">
+              {Array.from({ length: 10 }, (_, idx) => {
+                const isFirst = idx < onesA;
+                const isFilledPartner = showSteps && idx >= onesA;
+                return (
+                  <div
+                    key={idx}
+                    className={`h-8 rounded-lg border-2 flex items-center justify-center font-display font-bold text-xs transition-all ${
+                      isFirst
+                        ? 'bg-emerald-500 border-emerald-700 text-white'
+                        : isFilledPartner
+                          ? 'bg-amber-400 border-amber-600 text-amber-950 ring-1 ring-indigo-300'
+                          : 'bg-white border-dashed border-indigo-300 text-indigo-400'
+                    }`}
+                  >
+                    {isFirst ? (showSteps ? idx + 1 : '') : isFilledPartner ? idx + 1 : '?'}
+                  </div>
+                );
+              })}
+            </div>
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 pt-1">
+              <span>Sisa satuan di luar kotak:</span>
+              <div className="flex items-center gap-1">
+                {Array.from({ length: showSteps ? leftover : onesB }, (_, i) => (
+                  <span
+                    key={i}
+                    className="w-4 h-4 rounded-xs bg-amber-400 border border-amber-600 inline-block"
+                  />
+                ))}
+                <span className="font-display font-bold ml-1 tabular-nums">
+                  {showSteps ? leftover : onesB}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 3 Step Breakdown */}
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              showSteps ? 'bg-sky-50 border-sky-300 text-sky-950' : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wide text-sky-700">1. Puluhan Awal</div>
+            <div className="font-display font-bold text-base sm:text-lg tabular-nums mt-0.5">
+              {tensA * 10} + {tensB * 10} = {showSteps ? (tensA + tensB) * 10 : '?'}
+            </div>
+          </div>
+
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              showSteps ? 'bg-amber-50 border-amber-300 text-amber-950' : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wide text-amber-700">2. Bentuk 10 Baru</div>
+            <div className="font-display font-bold text-base sm:text-lg tabular-nums mt-0.5">
+              {onesA} + {onesB} = {showSteps ? `10 + ${leftover}` : '?'}
+            </div>
+          </div>
+
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              isSolved
+                ? 'bg-indigo-600 border-indigo-700 text-white'
+                : showSteps
+                  ? 'bg-indigo-50 border-indigo-300 text-indigo-950'
+                  : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className={`text-[11px] font-bold uppercase tracking-wide ${isSolved ? 'text-indigo-100' : 'text-indigo-700'}`}>
+              3. Total Akhir
+            </div>
+            <div className="font-display font-bold text-base sm:text-lg tabular-nums mt-0.5">
+              {showSteps ? `${(tensA + tensB + 1) * 10} + ${leftover} = ${isSolved ? question.answer : '?'}` : 'Gabung Semua'}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // LEVEL 11: Pengurangan dengan Meminjam (Membongkar Puluhan)
+  if (question.levelId === 11) {
+    const numA = question.firstValue;
+    const numB = question.secondValue ?? 17;
+    const tensA = Math.floor(numA / 10);
+    const onesA = numA % 10;
+    const tensB = Math.floor(numB / 10);
+    const onesB = numB % 10;
+    const remTens = (tensA - 1 - tensB) * 10;
+    const fromUnbundledTen = 10 - onesB;
+    const remOnes = fromUnbundledTen + onesA;
+    const showSteps = showNumbers || isSolved;
+
+    return (
+      <div className="flex flex-col items-center justify-center gap-4 w-full">
+        <div className="w-full bg-fuchsia-50/60 border-2 border-fuchsia-200 rounded-3xl p-4 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-fuchsia-950">
+            <span>
+              {numA} − {numB}: satuan {onesA} tidak cukup dikurangi {onesB}
+            </span>
+            <span>Bongkar 1 ikatan 10!</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Puluhan tersisa */}
+            <div className="bg-white border border-sky-200 rounded-2xl p-3 flex flex-col gap-2">
+              <span className="text-xs font-bold text-sky-800">
+                Puluhan utuh ({tensA - 1} ikatan = {(tensA - 1) * 10})
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {Array.from({ length: tensA - 1 }, (_, idx) => {
+                  const isTakenTen = showSteps && idx >= tensA - 1 - tensB;
+                  return (
+                    <TenBundleGraphic
+                      key={`b-t-${idx}`}
+                      color="sky"
+                      compact
+                      crossedOut={isTakenTen}
+                    />
+                  );
+                })}
+              </div>
+              {showSteps && (
+                <span className="text-[11px] font-semibold text-sky-700 tabular-nums">
+                  {(tensA - 1) * 10} − {tensB * 10} = {remTens}
+                </span>
+              )}
+            </div>
+
+            {/* 1 Ikatan 10 yang Dibongkar + Satuan Awal */}
+            <div className="bg-white border border-fuchsia-200 rounded-2xl p-3 flex flex-col gap-2">
+              <span className="text-xs font-bold text-fuchsia-900">
+                1 Ikatan 10 Dibongkar + {onesA} Satuan
+              </span>
+              <div className="grid grid-cols-5 gap-1">
+                {Array.from({ length: 10 }, (_, idx) => {
+                  const isTaken = showSteps && idx < onesB;
+                  return (
+                    <div
+                      key={`unb-${idx}`}
+                      className={`h-6 rounded-md border flex items-center justify-center font-display font-bold text-[11px] transition-all ${
+                        isTaken
+                          ? 'bg-slate-100 border-slate-300 text-rose-600 opacity-45'
+                          : 'bg-amber-400 border-amber-600 text-amber-950'
+                      }`}
+                    >
+                      {isTaken ? '✕' : showSteps ? idx - onesB + 1 : ''}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-[11px] font-semibold text-emerald-800">Satuan awal ({onesA}):</span>
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: onesA }, (_, i) => (
+                    <span
+                      key={i}
+                      className="w-5 h-5 rounded-md bg-emerald-500 border border-emerald-700 text-white font-display font-bold text-[10px] flex items-center justify-center"
+                    >
+                      {showSteps ? fromUnbundledTen + i + 1 : ''}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              showSteps ? 'bg-amber-50 border-amber-300 text-amber-950' : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wide text-amber-700">1. Bongkar 10</div>
+            <div className="font-display font-bold text-base sm:text-lg tabular-nums mt-0.5">
+              {showSteps ? `10 − ${onesB} = ${fromUnbundledTen}` : `10 + ${onesA} = ${10 + onesA}`}
+            </div>
+          </div>
+
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              showSteps ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">2. Sisa Satuan</div>
+            <div className="font-display font-bold text-base sm:text-lg tabular-nums mt-0.5">
+              {showSteps ? `${fromUnbundledTen} + ${onesA} = ${remOnes}` : `${10 + onesA} − ${onesB}`}
+            </div>
+          </div>
+
+          <div
+            className={`rounded-2xl border p-3 text-center transition-colors ${
+              isSolved
+                ? 'bg-fuchsia-600 border-fuchsia-700 text-white'
+                : showSteps
+                  ? 'bg-fuchsia-50 border-fuchsia-300 text-fuchsia-950'
+                  : 'bg-white border-slate-200 text-slate-500'
+            }`}
+          >
+            <div className={`text-[11px] font-bold uppercase tracking-wide ${isSolved ? 'text-fuchsia-100' : 'text-fuchsia-700'}`}>
+              3. Gabung Hasil
+            </div>
+            <div className="font-display font-bold text-base sm:text-lg tabular-nums mt-0.5">
+              {showSteps ? `${remTens} + ${remOnes} = ${isSolved ? question.answer : '?'}` : 'Puluhan + Satuan'}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // LEVEL 12: Tantangan Campuran & Cerita Sehari-hari GASING
+  const valA = question.firstValue;
+  const valB = question.secondValue ?? 0;
+  const tensA = Math.floor(valA / 10);
+  const onesA = valA % 10;
+  const tensB = Math.floor(valB / 10);
+  const onesB = valB % 10;
+  const isAdd = question.storyOperation !== 'sub';
+  const showSteps = showNumbers || isSolved;
+
+  return (
+    <div className="flex flex-col items-center justify-center gap-4 w-full">
+      <div className="w-full bg-green-50/70 border-2 border-green-200 rounded-3xl p-4 sm:p-5 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-2xl bg-white border border-green-200 flex items-center justify-center shrink-0">
+              <ItemSvg theme={question.theme} className="w-9 h-9" />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-green-800">
+                Cerita Sehari-hari · {isAdd ? 'Penjumlahan' : 'Pengurangan'}
+              </div>
+              <div className="font-display font-bold text-xl text-slate-900 tabular-nums">
+                {valA} {isAdd ? '+' : '−'} {valB} = {isSolved ? question.answer : '?'}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Concrete Visual Summary of Story Quantities */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="bg-white border border-green-200 rounded-2xl p-3 flex flex-col gap-2">
+            <span className="text-xs font-bold text-slate-700 tabular-nums">Mula-mula: {valA}</span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {Array.from({ length: tensA }, (_, i) => (
+                <TenBundleGraphic key={`st-a-${i}`} color="sky" compact />
+              ))}
+              {onesA > 0 && (
+                <div className="flex flex-wrap items-center gap-1 p-1 bg-emerald-50 border border-emerald-200 rounded-lg">
+                  {Array.from({ length: onesA }, (_, i) => (
+                    <ItemSvg key={`so-a-${i}`} theme={question.theme} className="w-5 h-5" />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="bg-white border border-green-200 rounded-2xl p-3 flex flex-col gap-2">
+            <span className="text-xs font-bold text-slate-700 tabular-nums">
+              {isAdd ? `Ditambah: ${valB}` : `Diambil / Berkurang: ${valB}`}
+            </span>
             <div className="flex flex-wrap items-center gap-1.5">
               {Array.from({ length: tensB }, (_, i) => (
-                <TenBundleGraphic key={`tb-${i}`} color="sky" compact />
+                <TenBundleGraphic key={`st-b-${i}`} color="amber" compact crossedOut={!isAdd} />
               ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-1 p-1.5 bg-emerald-50 border border-emerald-200 rounded-xl">
-              {Array.from({ length: onesB }, (_, i) => (
-                <span
-                  key={`ob-${i}`}
-                  className="w-4 h-4 rounded-xs bg-emerald-500 border border-emerald-700"
-                />
-              ))}
+              {onesB > 0 && (
+                <div
+                  className={`flex flex-wrap items-center gap-1 p-1 rounded-lg border ${
+                    isAdd ? 'bg-amber-50 border-amber-200' : 'bg-rose-50 border-rose-200 opacity-65'
+                  }`}
+                >
+                  {Array.from({ length: onesB }, (_, i) => (
+                    <ItemSvg key={`so-b-${i}`} theme={question.theme} className="w-5 h-5" />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Left-to-Right GASING Breakdown */}
-      <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <div
-          className={`rounded-2xl border p-3 text-center transition-colors ${
-            showSteps ? 'bg-sky-50 border-sky-300 text-sky-950' : 'bg-white border-slate-200 text-slate-500'
-          }`}
-        >
-          <div className="text-[11px] font-bold uppercase tracking-wide text-sky-700">1. Puluhan</div>
-          <div className="font-display font-bold text-lg tabular-nums mt-0.5">
-            {tensA * 10} + {tensB * 10} = {showSteps ? sumTens : '?'}
-          </div>
+      {/* Bantuan Hitung Bertahap untuk Soal Cerita */}
+      {question.storySteps && (
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {question.storySteps.map((step, index) => (
+            <div
+              key={index}
+              className={`rounded-2xl border p-3 text-center transition-colors ${
+                showSteps
+                  ? 'bg-green-50 border-green-300 text-green-950'
+                  : 'bg-white border-slate-200 text-slate-500'
+              }`}
+            >
+              <div className="text-[11px] font-bold uppercase tracking-wide text-green-700">
+                Langkah {index + 1} · {step.label}
+              </div>
+              <div className="font-display font-bold text-base tabular-nums mt-0.5">
+                {showSteps ? step.expression : 'Klik Bantuan Hitung untuk melihat'}
+              </div>
+            </div>
+          ))}
         </div>
-
-        <div
-          className={`rounded-2xl border p-3 text-center transition-colors ${
-            showSteps ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-white border-slate-200 text-slate-500'
-          }`}
-        >
-          <div className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">2. Satuan</div>
-          <div className="font-display font-bold text-lg tabular-nums mt-0.5">
-            {onesA} + {onesB} = {showSteps ? sumOnes : '?'}
-          </div>
-        </div>
-
-        <div
-          className={`rounded-2xl border p-3 text-center transition-colors ${
-            isSolved
-              ? 'bg-blue-600 border-blue-700 text-white'
-              : showSteps
-                ? 'bg-blue-50 border-blue-300 text-blue-950'
-                : 'bg-white border-slate-200 text-slate-500'
-          }`}
-        >
-          <div className={`text-[11px] font-bold uppercase tracking-wide ${isSolved ? 'text-blue-100' : 'text-blue-700'}`}>
-            3. Gabungkan
-          </div>
-          <div className="font-display font-bold text-lg tabular-nums mt-0.5">
-            {showSteps ? `${sumTens} + ${sumOnes} = ${isSolved ? question.answer : '?'}` : 'Puluhan + Satuan'}
-          </div>
-        </div>
-      </div>
+      )}
     </div>
   );
 };

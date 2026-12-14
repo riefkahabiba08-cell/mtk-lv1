@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, Lock, Play, RotateCcw, Star } from 'lucide-react';
+import { ArrowRight, Award, CheckCircle2, Lock, Play, RotateCcw, Star } from 'lucide-react';
 import {
   LEVEL_CONFIGS,
   LevelId,
@@ -75,22 +75,12 @@ function LevelMiniPreview({ levelId }: { levelId: LevelId }) {
       <div className="flex items-center gap-2" aria-hidden="true">
         <div className="grid grid-cols-5 gap-0.5 p-1 bg-white rounded border border-rose-200">
           {Array.from({ length: 10 }, (_, i) => (
-            <span
-              key={i}
-              className={`w-2 h-2 rounded-[2px] ${
-                i < 8 ? 'bg-rose-500' : 'bg-sky-400'
-              }`}
-            />
+            <span key={i} className={`w-2 h-2 rounded-[2px] ${i < 8 ? 'bg-rose-500' : 'bg-sky-400'}`} />
           ))}
         </div>
         <div className="grid grid-cols-5 gap-0.5 p-1 bg-white rounded border border-sky-200">
           {Array.from({ length: 10 }, (_, i) => (
-            <span
-              key={i}
-              className={`w-2 h-2 rounded-[2px] ${
-                i < 3 ? 'bg-sky-500' : 'bg-slate-200'
-              }`}
-            />
+            <span key={i} className={`w-2 h-2 rounded-[2px] ${i < 3 ? 'bg-sky-500' : 'bg-slate-200'}`} />
           ))}
         </div>
       </div>
@@ -105,7 +95,7 @@ function LevelMiniPreview({ levelId }: { levelId: LevelId }) {
         {[1, 2].map((n) => (
           <span
             key={n}
-            className="w-4 h-4 rounded-full bg-slate-200 border border-rose-400 relative flex items-center justify-center text-[10px] font-bold text-rose-600"
+            className="w-4 h-4 rounded-full bg-slate-200 border border-rose-400 flex items-center justify-center text-[10px] font-bold text-rose-600"
           >
             ×
           </span>
@@ -133,23 +123,77 @@ function LevelMiniPreview({ levelId }: { levelId: LevelId }) {
       </div>
     );
   }
-  // Level 8
+  if (levelId === 8) {
+    return (
+      <div className="flex items-center gap-2 font-display font-bold text-sm tabular-nums" aria-hidden="true">
+        <span>
+          <span className="text-sky-600">2</span>
+          <span className="text-emerald-600">4</span>
+        </span>
+        <span className="text-slate-400">+</span>
+        <span>
+          <span className="text-sky-600">3</span>
+          <span className="text-emerald-600">2</span>
+        </span>
+        <span className="text-slate-400">=</span>
+        <span>
+          <span className="text-sky-600">5</span>
+          <span className="text-emerald-600">6</span>
+        </span>
+      </div>
+    );
+  }
+  if (levelId === 9) {
+    return (
+      <div className="flex items-center gap-2 font-display font-bold text-sm tabular-nums" aria-hidden="true">
+        <span>
+          <span className="text-sky-600">5</span>
+          <span className="text-emerald-600">6</span>
+        </span>
+        <span className="text-slate-400">−</span>
+        <span>
+          <span className="text-sky-600">2</span>
+          <span className="text-emerald-600">4</span>
+        </span>
+        <span className="text-slate-400">=</span>
+        <span>
+          <span className="text-sky-600">3</span>
+          <span className="text-emerald-600">2</span>
+        </span>
+      </div>
+    );
+  }
+  if (levelId === 10) {
+    return (
+      <div className="flex items-center gap-2 font-display font-bold text-sm tabular-nums" aria-hidden="true">
+        <span>
+          <span className="text-sky-600">2</span>
+          <span className="text-emerald-600">8</span>
+        </span>
+        <span className="text-slate-400">+</span>
+        <span>
+          <span className="text-sky-600">1</span>
+          <span className="text-amber-600">5</span>
+        </span>
+        <span className="text-slate-400">→</span>
+        <span className="text-indigo-700">10 Baru</span>
+      </div>
+    );
+  }
+  if (levelId === 11) {
+    return (
+      <div className="flex items-center gap-2 font-display font-bold text-sm tabular-nums" aria-hidden="true">
+        <span className="text-fuchsia-700">32 − 17</span>
+        <span className="text-slate-400">→</span>
+        <span className="text-amber-700">Bongkar 10</span>
+      </div>
+    );
+  }
+  // Level 12
   return (
-    <div className="flex items-center gap-2 font-display font-bold text-sm tabular-nums" aria-hidden="true">
-      <span>
-        <span className="text-sky-600">2</span>
-        <span className="text-emerald-600">4</span>
-      </span>
-      <span className="text-slate-400">+</span>
-      <span>
-        <span className="text-sky-600">3</span>
-        <span className="text-emerald-600">2</span>
-      </span>
-      <span className="text-slate-400">=</span>
-      <span>
-        <span className="text-sky-600">5</span>
-        <span className="text-emerald-600">6</span>
-      </span>
+    <div className="flex items-center gap-2 font-display font-bold text-xs text-green-800" aria-hidden="true">
+      <Award className="w-4 h-4 text-green-600" />
+      <span>Soal Cerita · Tuntas Kelas 1</span>
     </div>
   );
 }
@@ -168,7 +212,8 @@ export const LevelMap: React.FC<LevelMapProps> = ({
     (sum, l) => sum + Math.min(progress[l.id].correctCount, REQUIRED_CORRECT_PER_LEVEL),
     0
   );
-  const maxStars = LEVEL_CONFIGS.length * REQUIRED_CORRECT_PER_LEVEL; // 80 Bintang
+  const maxStars = LEVEL_CONFIGS.length * REQUIRED_CORRECT_PER_LEVEL; // 120 Bintang
+  const allCompleted = completedLevels === LEVEL_CONFIGS.length;
   const nextActiveLevel: LevelId =
     LEVEL_CONFIGS.find((l) => l.id <= unlockedMaxLevel && !progress[l.id].completed)?.id ??
     unlockedMaxLevel;
@@ -190,12 +235,15 @@ export const LevelMap: React.FC<LevelMapProps> = ({
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 leading-tight text-balance">
-              Belajar Berhitung Jadi Gampang, Asyik, dan Menyenangkan
+              {allCompleted
+                ? 'Selamat! Kamu Tuntas Matematika GASING Kelas 1 SD'
+                : 'Belajar Berhitung Jadi Gampang, Asyik, dan Menyenangkan'}
             </h1>
 
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-              Mulai dari gambar benda, Kotak 10, teknik pengurangan, hingga penjumlahan dua digit. Selesaikan{' '}
-              <strong className="text-slate-900 font-semibold">10 jawaban benar</strong> di tiap level untuk membuka 8 level berurutan!
+              {allCompleted
+                ? 'Semua 12 level dan 120 bintang telah diraih! Kamu sudah menguasai berhitung cepat, pasangan 10, penjumlahan, pengurangan, hingga soal cerita.'
+                : 'Dari gambar benda, Kotak 10, operasi dua digit, hingga soal cerita sehari-hari. Selesaikan 10 jawaban benar di tiap level untuk membuka 12 level berurutan!'}
             </p>
           </div>
 
@@ -207,8 +255,8 @@ export const LevelMap: React.FC<LevelMapProps> = ({
             >
               <Play className="w-5 h-5 fill-current" aria-hidden="true" />
               <span>
-                {completedLevels === LEVEL_CONFIGS.length
-                  ? 'Main Lagi dari Level 8'
+                {allCompleted
+                  ? 'Main Lagi Tantangan Level 12'
                   : progress[nextActiveLevel].correctCount > 0
                     ? `Lanjutkan Level ${nextActiveLevel}`
                     : `Mulai Level ${nextActiveLevel}`}
@@ -255,15 +303,15 @@ export const LevelMap: React.FC<LevelMapProps> = ({
         </div>
       </section>
 
-      {/* 8 Sequential Level Cards */}
+      {/* 12 Sequential Level Cards */}
       <section aria-labelledby="peta-level-heading" className="space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div>
             <h2 id="peta-level-heading" className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
-              Peta 8 Level Berurutan
+              Peta 12 Level Berurutan
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-1">
-              Kumpulkan hingga 80 bintang dengan menyelesaikan 10 soal benar di setiap level.
+              Kumpulkan hingga 120 bintang dengan menyelesaikan 10 soal benar di setiap level sampai tuntas.
             </p>
           </div>
         </div>
@@ -368,7 +416,7 @@ export const LevelMap: React.FC<LevelMapProps> = ({
 
       {/* Quiet Footer Action */}
       <footer className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-        <span>Matematika GASING Kelas 1 SD · Belajar Konkret Sebelum Abstrak</span>
+        <span>Matematika GASING Kelas 1 SD · 12 Level · Belajar Konkret Sebelum Abstrak</span>
         <div>
           {!confirmReset ? (
             <button

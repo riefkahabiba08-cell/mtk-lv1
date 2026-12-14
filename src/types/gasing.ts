@@ -1,6 +1,26 @@
-export type LevelId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type LevelId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
-export type ObjectTheme = 'apple' | 'star' | 'ball' | 'fish' | 'block' | 'pencil';
+export type ObjectTheme = 'apple' | 'star' | 'ball' | 'fish' | 'block' | 'pencil' | 'coin';
+
+export type StoryOperation = 'add' | 'sub';
+
+export interface StoryStep {
+  label: string;
+  expression: string;
+}
+
+export interface GasingQuestion {
+  id: string;
+  levelId: LevelId;
+  firstValue: number;
+  secondValue?: number;
+  answer: number;
+  theme: ObjectTheme;
+  promptText: string;
+  hintText: string;
+  storyOperation?: StoryOperation;
+  storySteps?: StoryStep[];
+}
 
 export interface LevelConfig {
   id: LevelId;
@@ -14,19 +34,8 @@ export interface LevelConfig {
   buttonBgClass: string;
   buttonShadowClass: string;
   borderAccentClass: string;
-  keypadMode: 'range' | 'two-digit';
+  keypadMode: 'range' | 'two-digit' | 'flex-digit';
   keypadRange: [number, number];
-}
-
-export interface GasingQuestion {
-  id: string;
-  levelId: LevelId;
-  firstValue: number;
-  secondValue?: number;
-  answer: number;
-  theme: ObjectTheme;
-  promptText: string;
-  hintText: string;
 }
 
 export interface LevelProgress {
@@ -39,7 +48,7 @@ export type ProgressMap = Record<LevelId, LevelProgress>;
 
 export const REQUIRED_CORRECT_PER_LEVEL = 10;
 
-export const LEVEL_IDS: LevelId[] = [1, 2, 3, 4, 5, 6, 7, 8];
+export const LEVEL_IDS: LevelId[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 export const LEVEL_CONFIGS: LevelConfig[] = [
   {
@@ -162,6 +171,66 @@ export const LEVEL_CONFIGS: LevelConfig[] = [
     keypadMode: 'two-digit',
     keypadRange: [0, 9],
   },
+  {
+    id: 9,
+    title: 'Pengurangan 2 Digit Kiri ke Kanan',
+    shortTitle: 'Level 9',
+    subtitle: 'Kurangkan bilangan dua digit tanpa meminjam: kurangi puluhan dulu, baru satuan.',
+    gasingConcept: 'Kurangi Puluhan Lalu Satuan',
+    accentHex: '#0891B2',
+    bgTintClass: 'bg-cyan-50',
+    textAccentClass: 'text-cyan-700',
+    buttonBgClass: 'bg-cyan-600 hover:bg-cyan-500',
+    buttonShadowClass: 'shadow-[0_4px_0_0_#0E7490]',
+    borderAccentClass: 'border-cyan-200',
+    keypadMode: 'two-digit',
+    keypadRange: [0, 9],
+  },
+  {
+    id: 10,
+    title: 'Penjumlahan Menyimpan (Pasangan 10)',
+    shortTitle: 'Level 10',
+    subtitle: 'Jumlahkan dua bilangan hingga membentuk puluhan baru dengan melengkapi Kotak 10.',
+    gasingConcept: 'Bentuk Puluhan Baru',
+    accentHex: '#4F46E5',
+    bgTintClass: 'bg-indigo-50',
+    textAccentClass: 'text-indigo-700',
+    buttonBgClass: 'bg-indigo-600 hover:bg-indigo-500',
+    buttonShadowClass: 'shadow-[0_4px_0_0_#3730A3]',
+    borderAccentClass: 'border-indigo-200',
+    keypadMode: 'two-digit',
+    keypadRange: [0, 9],
+  },
+  {
+    id: 11,
+    title: 'Pengurangan Meminjam (Bongkar Puluhan)',
+    shortTitle: 'Level 11',
+    subtitle: 'Buka satu ikatan 10 menjadi 10 satuan saat satuan yang dikurangi lebih kecil.',
+    gasingConcept: 'Bongkar 1 Ikatan 10',
+    accentHex: '#C026D3',
+    bgTintClass: 'bg-fuchsia-50',
+    textAccentClass: 'text-fuchsia-700',
+    buttonBgClass: 'bg-fuchsia-600 hover:bg-fuchsia-500',
+    buttonShadowClass: 'shadow-[0_4px_0_0_#86198F]',
+    borderAccentClass: 'border-fuchsia-200',
+    keypadMode: 'two-digit',
+    keypadRange: [0, 9],
+  },
+  {
+    id: 12,
+    title: 'Tantangan Cerita Sehari-hari GASING',
+    shortTitle: 'Level 12',
+    subtitle: 'Selesaikan soal cerita buah, kelereng, balok, dan tabungan untuk lulus Kelas 1 SD!',
+    gasingConcept: 'Tuntas Matematika Kelas 1',
+    accentHex: '#16A34A',
+    bgTintClass: 'bg-green-50',
+    textAccentClass: 'text-green-700',
+    buttonBgClass: 'bg-green-600 hover:bg-green-500',
+    buttonShadowClass: 'shadow-[0_4px_0_0_#15803D]',
+    borderAccentClass: 'border-green-200',
+    keypadMode: 'flex-digit',
+    keypadRange: [0, 9],
+  },
 ];
 
 export const INITIAL_PROGRESS: ProgressMap = {
@@ -173,4 +242,8 @@ export const INITIAL_PROGRESS: ProgressMap = {
   6: { correctCount: 0, attemptsCount: 0, completed: false },
   7: { correctCount: 0, attemptsCount: 0, completed: false },
   8: { correctCount: 0, attemptsCount: 0, completed: false },
+  9: { correctCount: 0, attemptsCount: 0, completed: false },
+  10: { correctCount: 0, attemptsCount: 0, completed: false },
+  11: { correctCount: 0, attemptsCount: 0, completed: false },
+  12: { correctCount: 0, attemptsCount: 0, completed: false },
 };

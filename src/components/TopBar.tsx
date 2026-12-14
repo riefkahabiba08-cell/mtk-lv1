@@ -19,19 +19,19 @@ export const TopBar: React.FC<TopBarProps> = ({
 }) => {
   return (
     <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 lg:gap-6">
         {/* Zone 1: Brand Wordmark */}
         <button
           type="button"
           onClick={() => onNavigate('map')}
-          className="font-display text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-slate-900 hover:text-sky-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900 hover:text-sky-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           Matematika GASING
         </button>
 
-        {/* Zone 2: Concise single-line nav links (Level 1 - Level 8) */}
+        {/* Zone 2: Concise single-line nav links (Peta + Lv 1 - Lv 12) */}
         <nav
-          className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-sm font-semibold text-slate-600"
+          className="hidden lg:flex items-center gap-2 xl:gap-3.5 text-xs font-semibold text-slate-600"
           aria-label="Navigasi Level"
         >
           <button
@@ -54,7 +54,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 type="button"
                 disabled={!isUnlocked}
                 onClick={() => isUnlocked && onNavigate(lvl.id)}
-                className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
+                className={`inline-flex items-center gap-0.5 whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                   isActive
                     ? 'text-slate-900 border-sky-600 cursor-pointer'
                     : isUnlocked
@@ -67,7 +67,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                     : `Selesaikan Level ${lvl.id - 1} terlebih dahulu`
                 }
               >
-                {!isUnlocked && <Lock className="w-3 h-3" aria-hidden="true" />}
+                {!isUnlocked && <Lock className="w-2.5 h-2.5" aria-hidden="true" />}
                 <span>Lv {lvl.id}</span>
               </button>
             );
@@ -79,7 +79,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onToggleSound}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             aria-label={soundEnabled ? 'Matikan suara' : 'Nyalakan suara'}
           >
             {soundEnabled ? (

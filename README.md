@@ -4,7 +4,7 @@ Aplikasi web edukasi matematika interaktif untuk anak kelas 1 SD berbasis metode
 
 ## Fitur Utama
 
-- **8 Level Berurutan · Total 80 Bintang** (level berikutnya terbuka setelah menyelesaikan 10 jawaban benar):
+- **12 Level Berurutan · Total 120 Bintang** (level berikutnya terbuka setelah menyelesaikan 10 jawaban benar):
   1. **Level 1**: Tebak Cepat Gambar Benda (1–10)
   2. **Level 2**: Penjumlahan di Bawah 10
   3. **Level 3**: Tebak Cepat Pasangan 10
@@ -13,8 +13,12 @@ Aplikasi web edukasi matematika interaktif untuk anak kelas 1 SD berbasis metode
   6. **Level 6**: Pengurangan Dasar (Di Bawah 10)
   7. **Level 7**: Pengurangan Belasan (Teknik Pasangan 10)
   8. **Level 8**: Penjumlahan 2 Digit dari Kiri ke Kanan (Tanpa Menyimpan)
-- **Konkret ke Abstrak**: Peraga Kotak 10, gambar benda/titik warna, pemecahan angka pasangan 10, ikat 10 stik, serta nilai tempat puluhan biru dan satuan hijau.
-- **Ramah Anak**: Tombol angka besar, fitur **Bantuan Hitung**, serta efek suara lembut.
+  9. **Level 9**: Pengurangan 2 Digit dari Kiri ke Kanan (Tanpa Meminjam)
+  10. **Level 10**: Penjumlahan dengan Menyimpan (Teknik GASING / Pasangan 10)
+  11. **Level 11**: Pengurangan dengan Meminjam (Membongkar Puluhan)
+  12. **Level 12**: Tantangan Campuran & Cerita Sehari-hari GASING (Tuntas Kelas 1)
+- **Konkret ke Abstrak**: Peraga Kotak 10, gambar benda/titik warna, ikat 10 stik, pemecahan/pembongkaran puluhan, nilai tempat puluhan biru dan satuan hijau, serta soal cerita kontekstual.
+- **Ramah Anak**: Tombol angka besar, fitur **Bantuan Hitung** bertahap, serta efek suara lembut.
 - **Penyimpanan Lokal**: Kemajuan belajar otomatis tersimpan di browser (`localStorage`), tanpa perlu login atau server database.
 
 ---
@@ -28,7 +32,7 @@ Aplikasi web edukasi matematika interaktif untuk anak kelas 1 SD berbasis metode
 ```bash
 git init
 git add .
-git commit -m "Aplikasi Matematika GASING Kelas 1 (8 Level)"
+git commit -m "Aplikasi Matematika GASING Kelas 1 (12 Level)"
 git branch -M main
 git remote add origin https://github.com/USERNAME_ANDA/matematika-gasing-kelas-1.git
 git push -u origin main

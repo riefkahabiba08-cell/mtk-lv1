@@ -51,7 +51,7 @@ function computeUnlockedMaxLevel(progress: ProgressMap): LevelId {
       return id;
     }
   }
-  return 8;
+  return 12;
 }
 
 export default function App() {

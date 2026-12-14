@@ -2,14 +2,14 @@ import React, { useEffect } from 'react';
 import { Check, Delete } from 'lucide-react';
 
 interface NumberKeypadProps {
-  mode: 'range' | 'two-digit';
+  mode: 'range' | 'two-digit' | 'flex-digit';
   minNumber: number;
   maxNumber: number;
   disabledNumbers: number[];
   correctAnswer: number | null;
   locked: boolean;
   onSelect: (num: number) => void;
-  // Two-digit mode props (Level 8)
+  // Multi-digit mode props (Levels 8-12)
   twoDigitValue?: string;
   onDigitPress?: (digit: string) => void;
   onBackspace?: () => void;
@@ -37,7 +37,9 @@ export const NumberKeypad: React.FC<NumberKeypadProps> = ({
   onBackspace,
   onSubmitTwoDigit,
 }) => {
-  // Desktop keyboard support
+  const isDigitEntryMode = mode === 'two-digit' || mode === 'flex-digit';
+  const minDigitsRequired = mode === 'flex-digit' ? 1 : 2;
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (locked) return;
@@ -52,12 +54,12 @@ export const NumberKeypad: React.FC<NumberKeypadProps> = ({
         return;
       }
 
-      if (mode === 'two-digit') {
+      if (isDigitEntryMode) {
         if (e.key >= '0' && e.key <= '9') {
           onDigitPress?.(e.key);
         } else if (e.key === 'Backspace') {
           onBackspace?.();
-        } else if (e.key === 'Enter' && twoDigitValue.length === 2) {
+        } else if (e.key === 'Enter' && twoDigitValue.length >= minDigitsRequired) {
           onSubmitTwoDigit?.();
         }
       }
@@ -68,6 +70,8 @@ export const NumberKeypad: React.FC<NumberKeypadProps> = ({
   }, [
     locked,
     mode,
+    isDigitEntryMode,
+    minDigitsRequired,
     minNumber,
     maxNumber,
     disabledNumbers,
@@ -78,9 +82,9 @@ export const NumberKeypad: React.FC<NumberKeypadProps> = ({
     twoDigitValue,
   ]);
 
-  if (mode === 'two-digit') {
+  if (isDigitEntryMode) {
     const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
-    const canSubmit = twoDigitValue.length === 2 && !locked;
+    const canSubmit = twoDigitValue.length >= minDigitsRequired && !locked;
 
     return (
       <div className="w-full space-y-3.5">
@@ -130,8 +134,14 @@ export const NumberKeypad: React.FC<NumberKeypadProps> = ({
         </div>
 
         <p className="text-xs text-slate-500 text-center">
-          Ketuk angka <strong className="text-sky-700">Puluhan</strong> dulu lalu{' '}
-          <strong className="text-emerald-700">Satuan</strong> (dari kiri ke kanan), lalu tekan Cek Jawaban.
+          {mode === 'flex-digit' ? (
+            <>Ketuk angka jawabanmu (1 atau 2 digit), lalu tekan Cek Jawaban.</>
+          ) : (
+            <>
+              Ketuk angka <strong className="text-sky-700">Puluhan</strong> dulu lalu{' '}
+              <strong className="text-emerald-700">Satuan</strong> (dari kiri ke kanan), lalu tekan Cek Jawaban.
+            </>
+          )}
         </p>
       </div>
     );

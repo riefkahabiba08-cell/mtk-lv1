@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Award,
   CheckCircle2,
   Eye,
   HelpCircle,
@@ -120,7 +121,7 @@ export const GameStage: React.FC<GameStageProps> = ({
         soundFX.wrong(soundEnabled);
         onRecordAnswer(levelId, false);
         setWrongAttempts((prev) => (prev.includes(selected) ? prev : [...prev, selected]));
-        if (config.keypadMode === 'two-digit') {
+        if (config.keypadMode !== 'range') {
           setTwoDigitInput('');
         }
         setFeedbackState('wrong');
@@ -156,9 +157,10 @@ export const GameStage: React.FC<GameStageProps> = ({
   }, [solvedAnswer, showVictoryModal, soundEnabled]);
 
   const handleSubmitTwoDigit = useCallback(() => {
-    if (twoDigitInput.length !== 2) return;
+    const minLen = config.keypadMode === 'flex-digit' ? 1 : 2;
+    if (twoDigitInput.length < minLen) return;
     handleSelectNumber(Number(twoDigitInput));
-  }, [handleSelectNumber, twoDigitInput]);
+  }, [config.keypadMode, handleSelectNumber, twoDigitInput]);
 
   const handleReplay = () => {
     clearAdvanceTimer();
@@ -171,7 +173,7 @@ export const GameStage: React.FC<GameStageProps> = ({
     setQuestion(generateQuestion(levelId, getQuestionSignature(question)));
   };
 
-  const nextLevelId = (levelId < 8 ? levelId + 1 : null) as LevelId | null;
+  const nextLevelId = (levelId < 12 ? levelId + 1 : null) as LevelId | null;
   const supportsObjectDotToggle = levelId === 1 || levelId === 6;
 
   return (
@@ -283,7 +285,6 @@ export const GameStage: React.FC<GameStageProps> = ({
             </div>
           </div>
 
-          {/* Concrete Visuals */}
           <div className="flex-1 flex items-center justify-center py-2">
             <ConcreteVisuals
               question={question}
@@ -294,7 +295,6 @@ export const GameStage: React.FC<GameStageProps> = ({
             />
           </div>
 
-          {/* Concrete Feedback / Hint Strip */}
           <div className="min-h-[56px] flex items-center">
             {feedbackState === 'correct' && (
               <div className="w-full rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex items-center justify-between gap-3 text-emerald-900">
@@ -341,7 +341,11 @@ export const GameStage: React.FC<GameStageProps> = ({
         {/* Right/Bottom Zone: Question Prompt + Big Number Keypad */}
         <div className="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
           <div className="space-y-4 text-center">
-            <h2 className="font-display text-2xl sm:text-[26px] font-bold text-slate-900 leading-snug text-balance">
+            <h2
+              className={`font-display font-bold text-slate-900 leading-snug text-balance ${
+                levelId === 12 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-[26px]'
+              }`}
+            >
               {question.promptText}
             </h2>
 
@@ -463,13 +467,15 @@ export const GameStage: React.FC<GameStageProps> = ({
                   </span>
                 </>
               )}
-              {levelId === 8 && (
+              {(levelId === 8 || levelId === 9 || levelId === 10 || levelId === 11) && (
                 <>
                   <span>
                     <span className="text-sky-600">{Math.floor(question.firstValue / 10)}</span>
                     <span className="text-emerald-600">{question.firstValue % 10}</span>
                   </span>
-                  <span className="text-slate-400">+</span>
+                  <span className="text-slate-400">
+                    {levelId === 9 || levelId === 11 ? '−' : '+'}
+                  </span>
                   <span>
                     <span className="text-sky-600">{Math.floor((question.secondValue ?? 0) / 10)}</span>
                     <span className="text-emerald-600">{(question.secondValue ?? 0) % 10}</span>
@@ -505,10 +511,25 @@ export const GameStage: React.FC<GameStageProps> = ({
                   </div>
                 </>
               )}
+              {levelId === 12 && (
+                <>
+                  <span className="text-2xl sm:text-3xl text-slate-600">Jawaban =</span>
+                  <span
+                    className={`min-w-[76px] px-3 py-1 rounded-xl border-2 ${
+                      solvedAnswer !== null
+                        ? 'bg-emerald-500 border-emerald-700 text-white'
+                        : twoDigitInput
+                          ? 'bg-green-100 border-green-500 text-green-900'
+                          : 'bg-white border-dashed border-green-400 text-green-500'
+                    }`}
+                  >
+                    {solvedAnswer ?? (twoDigitInput || '?')}
+                  </span>
+                </>
+              )}
             </div>
           </div>
 
-          {/* Big Number Buttons */}
           <NumberKeypad
             mode={config.keypadMode}
             minNumber={config.keypadRange[0]}
@@ -525,7 +546,7 @@ export const GameStage: React.FC<GameStageProps> = ({
         </div>
       </section>
 
-      {/* Level Complete Celebration Modal */}
+      {/* Level Complete / Graduation Celebration Modal */}
       {showVictoryModal && (
         <div
           className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
@@ -549,17 +570,22 @@ export const GameStage: React.FC<GameStageProps> = ({
             </div>
 
             <div className="space-y-2">
-              <div className="text-xs font-bold text-emerald-700">
-                10 dari 10 Jawaban Benar!
+              <div className="text-xs font-bold text-emerald-700 inline-flex items-center gap-1.5">
+                {levelId === 12 && <Award className="w-4 h-4 text-amber-500" aria-hidden="true" />}
+                <span>
+                  {levelId === 12
+                    ? '120 dari 120 Bintang · Lulus Kelas 1 SD!'
+                    : '10 dari 10 Jawaban Benar!'}
+                </span>
               </div>
               <h2 id="victory-title" className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
-                {levelId === 8
-                  ? 'Selamat! Semua 8 Level Selesai!'
+                {levelId === 12
+                  ? 'Selamat! Kamu Tuntas Semua 12 Level!'
                   : `Luar Biasa! ${config.shortTitle} Tuntas!`}
               </h2>
               <p className="text-sm sm:text-base text-slate-600">
-                {levelId === 8
-                  ? 'Kamu sudah menuntaskan seluruh 8 level dan mengumpulkan 80 bintang dengan metode Matematika GASING!'
+                {levelId === 12
+                  ? 'Kamu telah menamatkan seluruh materi Matematika GASING Kelas 1 SD: konsep konkret, pasangan 10, belasan, penjumlahan & pengurangan 2 digit, hingga soal cerita!'
                   : `Level ${levelId + 1} sekarang sudah terbuka dan siap kamu mainkan!`}
               </p>
             </div>
